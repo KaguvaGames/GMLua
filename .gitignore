@@ -1,0 +1,6 @@
+# build trees
+**/source/out/
+**/source/build/
+**/source/out_android_*.log
+output/
+# binaries built by CMake into the extension folder (rebuild them with the presets, see README)

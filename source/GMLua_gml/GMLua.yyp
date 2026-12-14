@@ -1,0 +1,303 @@
+{
+  "$GMProject": "v1",
+  "%Name": "GMLua",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [],
+    "name": "Default"
+  },
+  "defaultScriptType": 0,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "ExtensionCore",
+      "folderPath": "folders/ExtensionCore.yy",
+      "name": "ExtensionCore",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "GMLua",
+      "folderPath": "folders/GMLua.yy",
+      "name": "GMLua",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Demo",
+      "folderPath": "folders/Demo.yy",
+      "name": "Demo",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Demo/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Demo/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Demo/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "hello.lua",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "hello.lua",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "CaseTest.lua",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "CaseTest.lua",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "swarm.lua",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "swarm.lua",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "cutscene.lua",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "cutscene.lua",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.14.4.222"
+  },
+  "name": "GMLua",
+  "resources": [
+    {
+      "id": {
+        "name": "ExtensionCore",
+        "path": "extensions/ExtensionCore/ExtensionCore.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMLua",
+        "path": "extensions/GMLua/GMLua.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "ExtensionCore_api",
+        "path": "scripts/ExtensionCore_api/ExtensionCore_api.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "ExtensionCore_exports",
+        "path": "scripts/ExtensionCore_exports/ExtensionCore_exports.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMLua_API",
+        "path": "scripts/GMLua_API/GMLua_API.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMLua_Runtime",
+        "path": "scripts/GMLua_Runtime/GMLua_Runtime.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_lua_demo_ui",
+        "path": "scripts/scr_lua_demo_ui/scr_lua_demo_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_lua_tests",
+        "path": "scripts/scr_lua_tests/scr_lua_tests.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_app",
+        "path": "objects/obj_lua_demo_app/obj_lua_demo_app.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_menu",
+        "path": "objects/obj_lua_demo_menu/obj_lua_demo_menu.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_console",
+        "path": "objects/obj_lua_demo_console/obj_lua_demo_console.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_values",
+        "path": "objects/obj_lua_demo_values/obj_lua_demo_values.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_callbacks",
+        "path": "objects/obj_lua_demo_callbacks/obj_lua_demo_callbacks.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_sandbox",
+        "path": "objects/obj_lua_demo_sandbox/obj_lua_demo_sandbox.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_lua_demo_coroutines",
+        "path": "objects/obj_lua_demo_coroutines/obj_lua_demo_coroutines.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_menu",
+        "path": "rooms/rm_lua_menu/rm_lua_menu.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_console",
+        "path": "rooms/rm_lua_console/rm_lua_console.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_values",
+        "path": "rooms/rm_lua_values/rm_lua_values.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_callbacks",
+        "path": "rooms/rm_lua_callbacks/rm_lua_callbacks.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_sandbox",
+        "path": "rooms/rm_lua_sandbox/rm_lua_sandbox.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lua_coroutines",
+        "path": "rooms/rm_lua_coroutines/rm_lua_coroutines.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_lua_menu",
+        "path": "rooms/rm_lua_menu/rm_lua_menu.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lua_console",
+        "path": "rooms/rm_lua_console/rm_lua_console.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lua_values",
+        "path": "rooms/rm_lua_values/rm_lua_values.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lua_callbacks",
+        "path": "rooms/rm_lua_callbacks/rm_lua_callbacks.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lua_sandbox",
+        "path": "rooms/rm_lua_sandbox/rm_lua_sandbox.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lua_coroutines",
+        "path": "rooms/rm_lua_coroutines/rm_lua_coroutines.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+[gml_api]
+module GMLua;
+
+// GMLua: embed Lua 5.4 scripting in GameMaker.
+//
+// States: lua_state_create() makes an independent Lua virtual machine (handle > 0). Every function that takes a state
+// returns LuaError.InvalidState for a handle that was destroyed or never existed.
+// Running code: lua_run_string, lua_run_file and lua_call return the first value the Lua code returned (all of them
+// with lua_get_results). When the code fails they return undefined and lua_get_error(state) is not LuaError.Ok:
+// lua_get_error_message and lua_get_traceback then say why and where.
+// Values: GML numbers, strings, bools, undefined, arrays and structs become Lua numbers, strings, booleans, nil and
+// tables (arrays are 1-based sequences in Lua). Lua tables come back as arrays when they are sequences (keys 1..n)
+// and as structs otherwise. Lua functions, threads and userdata come back as undefined.
+// Callbacks: lua_register_function(state, name, function) lets Lua call a GML function or method synchronously.
+// Sandbox: by default a state only opens the safe libraries (LuaLib.Safe): no io, no os.execute, no loading of files
+// or binary chunks, no debug library. Limits on instructions, memory and time stop runaway scripts.
+// Off-platform (HTML5) every call returns undefined and does nothing.
+//
+// Functions named __lua_* are internal: the hand-written layer in the GMLua_Runtime script drives them.
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+enum LuaError : int32
+{
+    Ok = 0,
+    InvalidState = -1,      // the state handle does not exist
+    Syntax = -2,            // the code did not compile
+    Runtime = -3,           // the code raised an error (error(), a bad index, a failed callback...)
+    Memory = -4,            // out of memory, or over the state's memory limit
+    InstructionLimit = -5,  // the run went over the state's instruction limit
+    TimeLimit = -6,         // the run went over the state's time limit
+    NotFound = -7,          // no function / coroutine / global with that name
+    InvalidArgument = -8,
+    Busy = -9,              // the state is running (a callback tried to destroy it, or too many nested runs)
+    TooDeep = -10,          // a value nests deeper than 64 levels, or a table refers to itself
+    CoroutineDead = -11,    // the coroutine finished or failed: it cannot be resumed
+    Unsupported = -12       // not available on this platform
+}
+
+// Libraries a state opens (bit flags; add them up)
+[global, bind = typed_gml]
+enum LuaLib : int32
+{
+    Base = 1,          // print, pairs, tostring, pcall, error, load (text only)... without dofile / loadfile
+    Coroutine = 2,
+    Table = 4,
+    String = 8,
+    Math = 16,
+    Utf8 = 32,
+    OsSafe = 64,       // os.time, os.clock, os.date, os.difftime only
+    Os = 128,          // the whole os library (execute, remove, rename, exit, getenv...): not sandboxed
+    Io = 256,          // files and processes: not sandboxed
+    Debug = 512,       // can break out of any sandbox
+    Package = 1024,    // require() from the file system and C modules: not sandboxed
+    Safe = 127,        // Base + Coroutine + Table + String + Math + Utf8 + OsSafe (the default)
+    All = 1983         // every library (Os instead of OsSafe): trusted code only
+}
+
+[global, bind = typed_gml]
+enum LuaCoroutineStatus : int32
+{
+    Suspended = 0,  // created or yielded: lua_coroutine_resume continues it
+    Dead = 1,       // returned: finished
+    Error = 2,      // failed (see lua_get_error_message)
+    Running = 3,    // resuming right now (from inside one of its callbacks)
+    Invalid = -1    // no such coroutine
+}
+
+// Internal: what a run step stopped on
+[global, bind = typed_gml]
+enum LuaStep : int32
+{
+    Done = 0,       // finished: the payload holds the results
+    Callback = 1,   // Lua called a registered GML function: the payload holds [id, args]
+    Yield = 2,      // a coroutine yielded: the payload holds the yielded values
+    Failed = 3      // failed: see lua_get_error
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Structs
+// ---------------------------------------------------------------------------------------------------------------------
+
+// lua_state_create(options): every field is optional
+[global]
+class `[[LuaStateOptions]]` prototype Object
+{
+    // LuaLib flags to open. Default LuaLib.Safe
+    [field, type_hint = `int32?`]
+    property libs : gmval { get; set; }
+
+    // Most Lua instructions one run may execute (0 = no limit, the default)
+    [field, type_hint = `real?`]
+    property max_instructions : gmval { get; set; }
+
+    // Most bytes the state may allocate (0 = no limit, the default)
+    [field, type_hint = `real?`]
+    property max_memory : gmval { get; set; }
+
+    // Most milliseconds one run may take (0 = no limit, the default)
+    [field, type_hint = `real?`]
+    property max_time_ms : gmval { get; set; }
+
+    // Also send print() output to the debug console (show_debug_message). Default true
+    [field, type_hint = `bool?`]
+    property print_to_console : gmval { get; set; }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// States
+// ---------------------------------------------------------------------------------------------------------------------
+
+// "Lua 5.4.8"
+[global, bind = typed_gml]
+function lua_version() : string;
+
+[global, bind = typed_gml]
+function lua_state_exists(state : int32) : bool;
+
+// How many states exist (to find leaks)
+[global, bind = typed_gml]
+function lua_state_count() : int32;
+
+// Destroys every state (also done at game end)
+[global, finish_fn, bind = typed_gml]
+function lua_shutdown() : unit;
+
+// Internal: use lua_state_create / lua_state_destroy (GMLua_Runtime), which also keep the GML callbacks
+[global, bind = typed_gml]
+function __lua_state_create(libs : int32, max_instructions : real, max_memory : real, max_time_ms : real, console : bool) : int32;
+
+// Internal: print() text since the last call, when the state was created with console = true (then cleared)
+[global, bind = typed_gml]
+function __lua_take_console(state : int32) : string;
+
+[global, bind = typed_gml]
+function __lua_state_destroy(state : int32) : int32;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Limits and memory
+// ---------------------------------------------------------------------------------------------------------------------
+
+// 0 = no limit. The count is per run (lua_run_*, lua_call, lua_coroutine_resume), callbacks included
+[global, bind = typed_gml]
+function lua_set_instruction_limit(state : int32, instructions : real) : int32;
+
+// 0 = no limit. Allocations past the limit fail with LuaError.Memory
+[global, bind = typed_gml]
+function lua_set_memory_limit(state : int32, bytes : real) : int32;
+
+// 0 = no limit. Per run, like the instruction limit
+[global, bind = typed_gml]
+function lua_set_time_limit(state : int32, milliseconds : real) : int32;
+
+// Bytes the state uses now
+[global, bind = typed_gml]
+function lua_get_memory_used(state : int32) : real;
+
+// Instructions the last run executed (counted in steps of 1000)
+[global, bind = typed_gml]
+function lua_get_instruction_count(state : int32) : real;
+
+// Runs a full garbage collection
+[global, bind = typed_gml]
+function lua_collect_garbage(state : int32) : int32;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Errors and output
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Result of the last operation on this state (LuaError)
+[global, bind = typed_gml]
+function lua_get_error(state : int32) : int32;
+
+// "chunk:3: attempt to add a nil value (global 'x')", or "" when the last operation succeeded
+[global, bind = typed_gml]
+function lua_get_error_message(state : int32) : string;
+
+// Lua's stack traceback of the last error, or ""
+[global, bind = typed_gml]
+function lua_get_traceback(state : int32) : string;
+
+// Text print() wrote since the last clear (one line per print). clear = true empties it
+[global, bind = typed_gml]
+function lua_get_output(state : int32, clear : bool) : string;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Globals and modules
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Sets a global (dotted names such as "config.speed" create the tables on the way). value: any GML value
+[global, bind = typed_gml]
+function lua_set_global(state : int32, name : string, value : gmval) : int32;
+
+[global, bind = typed_gml]
+function lua_global_exists(state : int32, name : string) : bool;
+
+// Makes require(name) return what this source returns (run once, on the first require). Works in every sandbox
+[global, bind = typed_gml]
+function lua_add_module(state : int32, name : string, source : string) : int32;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Coroutines
+// ---------------------------------------------------------------------------------------------------------------------
+
+// A coroutine running the global function `name` (dotted names allowed). Returns a handle > 0 or a LuaError
+[global, bind = typed_gml]
+function lua_coroutine_create(state : int32, name : string) : int32;
+
+[global, bind = typed_gml]
+function lua_coroutine_status(state : int32, coroutine : int32) : int32;
+
+[global, bind = typed_gml]
+function lua_coroutine_destroy(state : int32, coroutine : int32) : int32;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Internal: runs and callbacks (driven by GMLua_Runtime)
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Registers a global Lua function that calls back into GML. Returns the callback id (> 0) or a LuaError
+[global, bind = typed_gml]
+function __lua_register(state : int32, name : string) : int32;
+
+// Each of these starts a run and returns a LuaStep (or a negative LuaError when it could not start)
+[global, bind = typed_gml]
+function __lua_begin_string(state : int32, code : string, chunk_name : string, args : gmval) : int32;
+
+[global, bind = typed_gml]
+function __lua_begin_call(state : int32, name : string, args : gmval) : int32;
+
+[global, bind = typed_gml]
+function __lua_begin_resume(state : int32, coroutine : int32, args : gmval) : int32;
+
+[global, bind = typed_gml]
+function __lua_begin_get_global(state : int32, name : string) : int32;
+
+// Answers the pending callback with a value (or raises error_message in Lua when failed is true); returns a LuaStep
+[global, bind = typed_gml]
+function __lua_continue(state : int32, value : gmval, failed : bool, error_message : string) : int32;
+
+// Copies the payload of the last step into the buffer. Returns its size, or minus the size needed when it does not fit
+[global, bind = typed_gml]
+function __lua_payload(state : int32, [type_hint = buffer] out, size : int32) : int32;
+
+// Records an error found on the GML side (lua_run_file could not read the file...). Returns the code
+[global, bind = typed_gml]
+function __lua_fail(state : int32, code : int32, message : string) : int32;
