@@ -108,6 +108,11 @@ as C++ so errors unwind with exceptions. To upgrade: replace `third_party/lua/sr
 folder (without `lua.c`, `luac.c`, `onelua.c` being compiled: the CMake list excludes them), update the version in
 both places, rebuild and run the autotest.
 
+## Support
+
+GMLua is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## License
 
 GMLua: free to use, also in games you sell. Your game's credits must say "Uses GMLua by Kaguva Games". See [LICENSE](LICENSE).
