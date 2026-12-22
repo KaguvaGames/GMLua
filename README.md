@@ -11,10 +11,12 @@ Built with extgen (GMIDL spec + ExtensionCore wire). Functions keep Lua's prefix
 |---|---|
 | Windows x64 | built, autotest 98/98 + all 5 demo pages (VM runner) |
 | macOS (x86_64 + arm64) | built, autotest 98/98 + all 5 demo pages (VM runner) |
-| Android (arm64-v8a, armeabi-v7a, x86_64) | built (NDK r27c, 16 KB pages); arm64: autotest 98/98 + all 5 demo pages on an Android 15 emulator (VM runner); the other two ABIs and a real phone not run |
-| iOS (device + simulator xcframework) | built; not run on a device |
+| Android (arm64-v8a, armeabi-v7a, x86_64) | built (NDK r27c, 16 KB pages); arm64: autotest 98/98 + all 5 demo pages on an Android 15 emulator and on a real Pixel 9 (Android 17, 2026-12-22, 34 s) (VM runner) |
+| iOS (device + simulator xcframework) | autotest 98/98 on a real iPhone 13 (VM runner) |
 | Linux x64 | built on Ubuntu 22.04 (needs glibc 2.34 / GLIBCXX 3.4.29 or newer), autotest 98/98 + all 5 demo pages on Ubuntu 24.04 (VM runner) |
 | HTML5 | not supported (no web path planned) |
+
+Never tried: the armeabi-v7a and x86_64 Android libraries on a device, the iOS simulator, a release (YYC) build.
 
 ## Quick start
 

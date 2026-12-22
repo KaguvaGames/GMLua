@@ -37,7 +37,7 @@ if ($Autotest) {
     $inc = '{"$GMIncludedFile":"","%Name":"gmlua_run_autotest.txt","CopyToMask":-1,"filePath":"datafiles","name":"gmlua_run_autotest.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},'
     [IO.File]::WriteAllText($yyp, [IO.File]::ReadAllText($yyp).Replace('"IncludedFiles": [', '"IncludedFiles": [' + "`n    " + $inc))
 }
-$pkg = "com.kaguva.luademo"
+$pkg = "com.kaguva.gmlua"
 
 $log = "$Out\igor_$stamp.log"
 Start-Process -WindowStyle Hidden "$env:ANDROID_HOME\platform-tools\adb.exe" "start-server"; Start-Sleep 3
