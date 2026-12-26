@@ -5,6 +5,19 @@ errors with tracebacks, sandboxing (library choice, instruction / memory / time 
 
 Built with extgen (GMIDL spec + ExtensionCore wire). Functions keep Lua's prefix: `lua_*`.
 
+## When to use it
+
+**A good choice for:**
+
+- Letting players write mods: scripts run in a closed box, with limits for time, memory and steps.
+- Changing game rules, quests or enemy behaviour without building the game again.
+
+**Better with something else:**
+
+- Web games: there is no HTML5 version, so keep the logic in GML and load data from JSON files.
+- Mods that only change numbers, texts or levels: a JSON file and json_parse are simpler and safer.
+- Code that runs thousands of times a frame: one call takes about 7 to 30 microseconds, so write that part in GML.
+
 ## Platforms
 
 | Platform | Status |
