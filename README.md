@@ -125,10 +125,10 @@ both places, rebuild and run the autotest.
 
 ## Support
 
-GMLua is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMLua is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## License
 
-GMLua: free to use, also in games you sell. Your game's credits must say "Uses GMLua by Kaguva Games". See [LICENSE](LICENSE).
+GMLua: free to use, also in games you sell. Your game's credits must say "Uses GMLua by Kaguva". See [LICENSE](LICENSE).
 Lua is MIT, Copyright (C) 1994-2025 Lua.org, PUC-Rio.
